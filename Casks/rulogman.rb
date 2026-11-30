@@ -1,9 +1,9 @@
 cask "rulogman" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.6.7"
-  sha256 arm:   "2dd91c0cfd059458dbf8a11bd2372aaeb8b81295eb8afbe10f1039bb563b026b",
-         intel: "7d35b205829512502edf810ce20302f0183767f2ce6b4b2142fee1fec052c6ae"
+  version "0.6.8"
+  sha256 arm:   "54b77e0ec6bdd9a9ecffb2feea73fcef793b88f85fbbda15756c3c3556f8379b",
+         intel: "d710201f965e150de63619aad6159915c86b4c055658efc57fbbebce41eb0dd8"
 
   url "https://github.com/xcomart/rulogman/releases/download/v#{version}/rulogman-v#{version}-#{arch}-apple-darwin.tar.gz"
   name "rulogman"
