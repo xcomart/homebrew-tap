@@ -1,9 +1,9 @@
 cask "rudbman" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.3.12"
-  sha256 arm:   "10b9358085519f9cfe377fe4ecedd8690f7a73db81af7e70b239a6799c8d81bd",
-         intel: "5ed08d8defa2ad85c40201539606abdfb160ffa9fbc8d9eee450f697db5a04a7"
+  version "0.3.13"
+  sha256 arm:   "7efa04b9b2a015df265da63b5f6f9b583bf9c2ed5aefe8d73c9fefe3071d78aa",
+         intel: "30990868ca66689bf86dad8952de213fd80ffc4895b46c4400cfcbfe677d8997"
 
   url "https://github.com/xcomart/rudbman/releases/download/v#{version}/rudbman-v#{version}-#{arch}-apple-darwin.tar.gz"
   name "rudbman"
