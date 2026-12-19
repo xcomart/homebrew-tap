@@ -67,7 +67,14 @@ jobs:
       - name: Trust the tap
         run: brew trust xcomart/tap
 
+      # Apple Silicon only. `brew style` checks this workflow's scripts with
+      # shellcheck, which it installs first, and Homebrew no longer builds
+      # bottles for macOS on Intel: there it built shellcheck and its
+      # dependencies, 14 formulae, from source, and the job failed when ftp.gnu.org did not hand
+      # over readline. Both runners check the same files with a current
+      # Homebrew, so one style check covers both.
       - name: Style
+        if: runner.arch == 'ARM64'
         run: brew style xcomart/tap
 
       # On Intel, a cask from before the Intel build is skipped here as it is
@@ -125,7 +132,10 @@ jobs:
             else
               echo "::notice title=$name::the download carried no quarantine flag, so the check below proves nothing"
             fi
-            if xattr -r "$app" | grep -q com.apple.quarantine; then
+            # Not `xattr -r | grep -q`: under pipefail, grep stopping at the
+            # first match can leave xattr dying of SIGPIPE, and the pipeline's
+            # failure would hide the very flag it found (shellcheck SC2337).
+            if grep -q com.apple.quarantine < <(xattr -r "$app"); then
               echo "::error title=$name::$app still carries com.apple.quarantine"
               exit 1
             fi
