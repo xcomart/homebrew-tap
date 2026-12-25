@@ -1,9 +1,9 @@
 cask "rudbgen" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.2.11"
-  sha256 arm:   "9e664313b004d002c15dd8c0ca00becc6aa585d5e0825ca8e80247c9d633078c",
-         intel: "0c34cd401e73f396dad4aa18397a94a7b25ef0967f913d32019f473a8ac995ef"
+  version "0.2.12"
+  sha256 arm:   "611301df7d15fb679e3ad5427fe00902b54d8a2da32f2def6a129e1dbeb2932f",
+         intel: "0aa886772490cd832ce80505ba8e1f0fa69cbeb0bcc54ab45f9333c2c099929c"
 
   url "https://github.com/xcomart/rudbgen/releases/download/v#{version}/rudbgen-v#{version}-#{arch}-apple-darwin.tar.gz"
   name "rudbgen"
